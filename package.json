@@ -20,7 +20,7 @@
     "@supabase/supabase-js": "^2.110.5",
     "bcryptjs": "^3.0.3",
     "jsonwebtoken": "^9.0.3",
-    "next": "16.4.3",
+    "next": "^16.5.1",
     "react": "19.2.9",
     "react-colorful": "^5.8.0",
     "react-dom": "19.2.9",
