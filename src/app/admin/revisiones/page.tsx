@@ -43,6 +43,12 @@ interface OptionItem {
   nombre: string;
 }
 
+// Id de la tarea pedida por enlace (/admin/revisiones?tarea=12), o null.
+const tareaDeEnlace = (): number | null =>
+  typeof window === "undefined"
+    ? null
+    : Number(new URLSearchParams(window.location.search).get("tarea")) || null;
+
 export default function RevisionesPage() {
   const [activeTab, setActiveTab] = useState<"calendario" | "historial">(
     "calendario",
@@ -165,6 +171,9 @@ export default function RevisionesPage() {
       );
 
       const ids = Array.from(new Set([...reuCount.keys(), ...revCount.keys()]));
+      // La tarea a la que se llegó por enlace sale aunque aún no tenga reuniones ni revisiones.
+      const enlazada = tareaDeEnlace();
+      if (enlazada && !ids.includes(enlazada)) ids.push(enlazada);
       if (ids.length === 0) {
         setTareasHist([]);
         return;
@@ -260,6 +269,24 @@ export default function RevisionesPage() {
   useEffect(() => {
     fetchHistorialTareas();
   }, []);
+
+  // Enlace directo al seguimiento de una tarea (desde el Panel, Historial, etc.).
+  useEffect(() => {
+    const id = tareaDeEnlace();
+    if (!id) return;
+    setActiveTab("historial");
+    setSelectedTareaId(id);
+  }, []);
+
+  // Cuando la lista ya cargó, deja a la vista la tarea enlazada.
+  useEffect(() => {
+    const id = tareaDeEnlace();
+    if (id && tareasHist.length > 0) {
+      document
+        .getElementById(`hist-tarea-${id}`)
+        ?.scrollIntoView({ block: "nearest" });
+    }
+  }, [tareasHist]);
 
   useEffect(() => {
     if (selectedTareaId != null) {
@@ -1048,6 +1075,7 @@ export default function RevisionesPage() {
                     return (
                       <button
                         key={t.id}
+                        id={`hist-tarea-${t.id}`}
                         onClick={() => setSelectedTareaId(t.id)}
                         className={`w-full text-left border rounded-xl p-1.5 flex flex-col gap-1 transition-all cursor-pointer ${
                           activa

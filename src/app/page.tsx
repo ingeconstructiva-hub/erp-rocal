@@ -2569,6 +2569,9 @@ export default function AdminDashboard() {
                                 alternarSubtarea(id, hecha, false)
                               }
                               onEdit={() => abrirEditarTarea(task.id)}
+                            onFollow={() => {
+                              window.location.href = `/admin/revisiones?tarea=${task.id}`;
+                            }}
                               onDelete={() =>
                                 setEliminarTarea({
                                   id: task.id,

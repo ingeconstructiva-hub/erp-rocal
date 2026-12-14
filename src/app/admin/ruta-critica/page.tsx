@@ -330,7 +330,18 @@ export default function RutaCriticaSimplePage() {
                     return (
                       <div
                         key={tarea.id}
-                        className={`flex items-center justify-between gap-1.5 p-1.5 rounded-xl border ${info.border} ${info.bg}`}
+                        role="link"
+                        tabIndex={0}
+                        onClick={() => {
+                          window.location.href = `/admin/revisiones?tarea=${tarea.id}`;
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            window.location.href = `/admin/revisiones?tarea=${tarea.id}`;
+                          }
+                        }}
+                        title="Ver el seguimiento de esta tarea"
+                        className={`flex items-center justify-between gap-1.5 p-1.5 rounded-xl border cursor-pointer hover:brightness-95 ${info.border} ${info.bg}`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1 flex-wrap">

@@ -433,7 +433,11 @@ export default function HistorialPage() {
                   filteredHistory.map((task) => (
                     <tr
                       key={task.id}
-                      className="hover:bg-slate-50/70 transition-colors"
+                      onClick={() => {
+                        window.location.href = `/admin/revisiones?tarea=${task.id}`;
+                      }}
+                      title="Ver el seguimiento de esta tarea"
+                      className="hover:bg-blue-50/60 transition-colors cursor-pointer"
                     >
                       {/* RESPONSABLE */}
                       <td className="py-2 px-2 font-semibold text-slate-800 truncate">

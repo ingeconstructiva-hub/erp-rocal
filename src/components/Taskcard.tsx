@@ -23,6 +23,7 @@ export interface TaskCardProps {
   onEdit?: () => void;
   onComplete?: () => void;
   onDelete?: () => void;
+  onFollow?: () => void;
 }
 
 export default function TaskCard({
@@ -44,6 +45,7 @@ export default function TaskCard({
   onEdit,
   onComplete,
   onDelete,
+  onFollow,
 }: TaskCardProps) {
   const [abierta, setAbierta] = useState(false);
 
@@ -234,7 +236,7 @@ export default function TaskCard({
       )}
 
       {/* Acciones */}
-      {(onEdit || onComplete || onDelete || (status !== 'Completada' && onRequestExtension)) && (
+      {(onEdit || onComplete || onDelete || onFollow || (status !== 'Completada' && onRequestExtension)) && (
         <div className="pt-1.5 border-t border-slate-100 flex items-center justify-end gap-1">
           {onDelete && (
             <button
@@ -244,6 +246,16 @@ export default function TaskCard({
               title="Eliminar esta tarea (por ejemplo, si se asignó a quien no era)"
             >
               <Icon name="trash" size={11} /> Eliminar
+            </button>
+          )}
+          {onFollow && (
+            <button
+              type="button"
+              onClick={onFollow}
+              className="inline-flex items-center gap-1 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-medium px-1.5 py-1 rounded-lg text-[10px] transition-colors cursor-pointer"
+              title="Ver el seguimiento de esta tarea en el historial"
+            >
+              <Icon name="message-square" size={11} /> Seguimiento
             </button>
           )}
           {onComplete && status !== 'Completada' && (
